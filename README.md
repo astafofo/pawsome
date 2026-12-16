@@ -2,6 +2,8 @@
 
 A gentle pocket pet: name a pixel kitten, care for it, choose a room, and unlock small accessories through shared moments.
 
+**Live demo:** https://astafofo.github.io/pawsome/
+
 ## Features
 
 - Six original pixel kitten designs, four rooms, animated expressions and tail, and a name field.
