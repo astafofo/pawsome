@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#e8e4f2"/>
+  <rect x="255" y="103" width="690" height="427" rx="55" fill="#d2cddd" stroke="#bdb5ce" stroke-width="10"/>
+  <rect x="356" y="145" width="488" height="305" rx="25" fill="#d3e2ce" stroke="#a9a2b8" stroke-width="13"/>
+  <path d="M356 368h488v82H356z" fill="#c0d3b8"/>
+  <rect x="553" y="248" width="102" height="108" fill="#595765"/>
+  <rect x="562" y="263" width="84" height="82" fill="#fff5e9"/>
+  <rect x="567" y="256" width="26" height="24" fill="#595765"/><rect x="615" y="256" width="26" height="24" fill="#595765"/>
+  <rect x="576" y="294" width="8" height="14" fill="#536c59"/><rect x="625" y="294" width="8" height="14" fill="#536c59"/>
+  <rect x="597" y="318" width="10" height="7" fill="#d28a91"/>
+  <rect x="525" y="357" width="158" height="20" rx="9" fill="#e7a9ac"/>
+  <text x="600" y="83" text-anchor="middle" fill="#35364b" font-family="Courier New,monospace" font-size="48" font-weight="700">A tiny friend, right in your pocket.</text>
+  <text x="600" y="584" text-anchor="middle" fill="#9183b3" font-family="Courier New,monospace" font-size="26">PAWSOME · A GENTLE LITTLE PET</text>
+</svg>

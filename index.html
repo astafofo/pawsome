@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6e3f2">
+  <meta name="description" content="A gentle little pixel kitten to care for, dress up, and keep close.">
+  <meta property="og:title" content="Pawsome — a pocket kitten">
+  <meta property="og:description" content="Feed, play, groom, and decorate a tiny pixel kitten's room.">
+  <meta property="og:image" content="https://astafofo.github.io/pawsome/assets/social-card.svg">
+  <title>Pawsome — a pocket kitten</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Pawsome home"><span class="brand-paw" aria-hidden="true">✿</span><span>pawsome<span class="brand-dot">.</span></span></a>
+      <p class="top-note">a tiny friend, right in your pocket <span aria-hidden="true">♡</span></p>
+      <button class="save-state" id="save-state" type="button" aria-label="Save pet progress"><span class="save-light"></span><span id="save-label">Saved here</span></button>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR LITTLE COMPANION</p>
+        <h1>A small world<br><em>to look after.</em></h1>
+      </div>
+      <p class="intro-copy">A gentle pocket pet. Come by when you like — your kitten waits just as happy as you left them.</p>
+    </section>
+
+    <section class="game-shell" aria-label="Pawsome virtual pet console">
+      <div class="console-top">
+        <div class="console-badge"><span aria-hidden="true">✦</span> PAW-SYSTEM 01</div>
+        <div class="speaker-grill" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="power-label"><i></i> ON</span>
+      </div>
+      <div class="screen-frame">
+        <div class="screen-hud">
+          <div class="pet-name-wrap"><span class="tiny-heart" aria-hidden="true">♥</span><label class="sr-only" for="pet-name">Kitten name</label><input id="pet-name" maxlength="16" value="Mochi" aria-label="Kitten name"></div>
+          <span class="room-label" id="room-label">SUNROOM</span>
+        </div>
+        <canvas id="pet-screen" width="160" height="128" role="img" aria-label="Pixel-art kitten in its bedroom"></canvas>
+        <div class="screen-caption"><span id="pet-mood">feeling cozy</span><span id="action-message" aria-live="polite">A soft purr from the window seat.</span></div>
+      </div>
+
+      <div class="status-row" aria-label="Kitten status">
+        <div class="meter-card">
+          <div class="meter-heading"><span><i class="meter-icon heart-icon">♥</i> HAPPY</span><b id="happiness-value">72%</b></div>
+          <div class="meter-track"><span id="happiness-bar" class="happy-fill"></span></div>
+        </div>
+        <div class="meter-card">
+          <div class="meter-heading"><span><i class="meter-icon energy-icon">✦</i> ENERGY</span><b id="energy-value">68%</b></div>
+          <div class="meter-track"><span id="energy-bar" class="energy-fill"></span></div>
+        </div>
+        <div class="level-card"><span class="level-star">✧</span><span><b id="friend-level">NEW FRIEND</b><small id="visit-count">0 little moments</small></span></div>
+      </div>
+
+      <div class="action-grid" aria-label="Care actions">
+        <button class="care-button feed-button" data-action="feed" type="button"><span class="action-icon">♡</span><span>Feed</span><small>a tasty treat</small></button>
+        <button class="care-button play-button" data-action="play" type="button"><span class="action-icon">✦</span><span>Play</span><small>chase a star</small></button>
+        <button class="care-button pet-button" data-action="pet" type="button"><span class="action-icon">⌁</span><span>Pet</span><small>soft head pats</small></button>
+        <button class="care-button sleep-button" data-action="sleep" type="button"><span class="action-icon">☾</span><span id="sleep-label">Sleep</span><small>take a rest</small></button>
+        <button class="care-button groom-button" data-action="groom" type="button"><span class="action-icon">✿</span><span>Groom</span><small>brush their fur</small></button>
+      </div>
+
+      <div class="control-deck">
+        <div class="dpad-wrap" aria-label="Room controls">
+          <button class="dpad dpad-up" id="room-up" type="button" aria-label="Previous room">▲</button>
+          <button class="dpad dpad-left" id="room-left" type="button" aria-label="Previous room">◀</button>
+          <span class="dpad-center" aria-hidden="true">✿</span>
+          <button class="dpad dpad-right" id="room-right" type="button" aria-label="Next room">▶</button>
+          <button class="dpad dpad-down" id="room-down" type="button" aria-label="Next room">▼</button>
+        </div>
+        <div class="deck-help"><span>ROOM</span><small>choose your kitten's corner</small></div>
+        <div class="round-controls">
+          <button class="round-button inventory-button" id="inventory-toggle" type="button" aria-expanded="false" aria-controls="inventory-drawer">DRESS</button>
+          <button class="round-button change-button" id="change-pet" type="button">NEW<br>PAL</button>
+        </div>
+      </div>
+
+      <section class="inventory-drawer" id="inventory-drawer" hidden aria-labelledby="inventory-title">
+        <div class="drawer-heading"><div><p class="eyebrow">A LITTLE SOMETHING</p><h2 id="inventory-title">Their wardrobe</h2></div><button id="close-inventory" type="button" class="close-drawer" aria-label="Close wardrobe">×</button></div>
+        <div class="wardrobe-grid" id="wardrobe-grid"></div>
+      </section>
+
+      <div class="console-bottom">
+        <span class="bottom-slogan">TINY PAWS, BIG FEELINGS</span>
+        <div class="save-controls">
+          <button id="export-save" type="button">EXPORT SAVE</button>
+          <button id="import-save" type="button">IMPORT SAVE</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <p class="privacy-note"><span aria-hidden="true">♡</span> Your pet lives in this browser only. Export a save file to carry progress to another device.</p>
+  </main>
+
+  <dialog id="kitten-dialog" aria-labelledby="kitten-title">
+    <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close">×</button></form>
+    <p class="eyebrow">MEET A NEW LITTLE FRIEND</p>
+    <h2 id="kitten-title">Who will it be?</h2>
+    <p class="dialog-copy">Starting over replaces the pet saved in this browser. Export your current save first if you want to keep it.</p>
+    <div class="kitten-choices" id="kitten-choices"></div>
+  </dialog>
+</body>
+</html>
